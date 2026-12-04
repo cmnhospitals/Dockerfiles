@@ -9,4 +9,4 @@ steps:
       - $Registry/octo-tentacle-ubuntu:{{.Run.ID}}
       - $Registry/octo-tentacle-ubuntu:latest
   - cmd: acr purge --filter 'octo-tentacle-ubuntu:^[a-z0-9]{1,5}$' --ago 0d --keep 7 --untagged
-  - cmd: mcr.microsoft.com/azure-cli bash -c "az login --identity --output none && az container restart --resource-group {{.Values.WorkerResourceGroup}} --name {{.Values.WorkerName}}"
+  - cmd: mcr.microsoft.com/azure-cli bash -c "az login --identity --output none && az container restart --resource-group {{.Values.WorkerResourceGroup}} --name {{.Values.WorkerName}} --no-wait"
