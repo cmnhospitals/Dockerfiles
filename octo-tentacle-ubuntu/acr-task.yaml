@@ -1,5 +1,6 @@
 # ACR multi-step task: rebuild the hub worker image and restart the worker onto it.
 # Runs nightly on the task's timer trigger (07:00 UTC), building from octopusdeploy/tentacle:latest.
+# Keeps the seven newest run tags (and latest) and removes older tags and untagged images.
 # Set the worker with: --set WorkerResourceGroup=<rg> --set WorkerName=<container group>
 version: v1.1.0
 steps:
@@ -7,4 +8,5 @@ steps:
   - push:
       - $Registry/octo-tentacle-ubuntu:{{.Run.ID}}
       - $Registry/octo-tentacle-ubuntu:latest
+  - cmd: acr purge --filter 'octo-tentacle-ubuntu:^[a-z0-9]{1,5}$' --ago 0d --keep 7 --untagged
   - cmd: mcr.microsoft.com/azure-cli bash -c "az login --identity --output none && az container restart --resource-group {{.Values.WorkerResourceGroup}} --name {{.Values.WorkerName}}"

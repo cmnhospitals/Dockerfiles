@@ -20,7 +20,7 @@ az acr task run --registry <acr> --name octo-tentacle-ubuntu
 
 The first run builds `:latest` right away instead of waiting for the night. The base image trigger is off on purpose: it would restart the worker whenever Octopus publishes, including during the working day, and a deployment step running on it at that moment would fail.
 
-**Rolling back.** Point the container group at an earlier `octo-tentacle-ubuntu:<run id>` tag.
+**Rolling back.** Point the container group at an earlier `octo-tentacle-ubuntu:<run id>` tag. The task keeps the seven newest run tags and removes older ones.
 
 **Changing a tool version.** Edit the `ARG` in the Dockerfile, in the same change as the matching edit in `octo-deploy-ubuntu` so both pools stay on the same versions, then `az acr task run` to pick it up without waiting for the next Tentacle build.
 
